@@ -1,0 +1,14 @@
+.DS_Store
+
+# STM32CubeIDE auto-generated files
+*.elf
+*.bin
+*.hex
+*.list
+*.map
+*.o
+*.su
+*.dep
+*.d
+*.a
+*.log
