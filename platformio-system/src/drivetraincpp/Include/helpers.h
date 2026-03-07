@@ -31,10 +31,14 @@
 #define MOTOR2_GAINS {0.3f, 0.0f, 0.0f}
 #define MOTOR3_GAINS {0.2f, 0.0f, 0.0f}
 #define MOTOR4_GAINS {0.2f, 0.0f, 0.0f}
+
+// Dribbler behaviour
 #define TIMEOUT_DELAY 200
 #define NUM_BLINK 4
 #define BLINK_INTERVAL 50
 #define HAL_DELAY 10
+// With HAL_DELAY = 10 ms, a step of 150 reaches DRIBBLE_SPEED (1500) in ~100 ms.
+#define DRIBBLE_RAMP_STEP 150
 #define KEY_PIN GPIO_PIN_10
 #define KEY_PORT GPIOD
 #define LED_GREEN_PIN GPIO_PIN_14

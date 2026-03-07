@@ -51,11 +51,20 @@ DrivetrainState::DrivetrainState()
 void updateDribblerSpeedFromFlag(DrivetrainState *state)
 {
     if (state->dribble_flag)
-    { // Turns dribbling on/off
-        state->dribble_speed = DRIBBLE_SPEED;
+    {
+        // Ramp dribbler speed up toward DRIBBLE_SPEED
+        if (state->dribble_speed < DRIBBLE_SPEED)
+        {
+            state->dribble_speed += DRIBBLE_RAMP_STEP;
+            if (state->dribble_speed > DRIBBLE_SPEED)
+            {
+                state->dribble_speed = DRIBBLE_SPEED;
+            }
+        }
     }
     else
     {
+        // No ramp-down behaviour: immediately stop when flag is cleared
         state->dribble_speed = 0;
     }
 }
